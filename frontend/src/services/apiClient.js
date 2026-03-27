@@ -1,4 +1,10 @@
-const BASE_URL = '/api';
+const isProduction = typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1';
+
+const BASE_URL = isProduction
+    ? 'https://backend-production-92f4.up.railway.app/api'
+    : '/api';
 
 export const apiClient = {
     get: async (endpoint, params = {}) => {

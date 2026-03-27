@@ -4,13 +4,12 @@
  */
 
 // Detect if running on production domain
-const isProduction = window.location.hostname === 'huyencobattu.com' ||
-    window.location.hostname === 'www.huyencobattu.com';
+const isProduction = window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1';
 
-// API Base URL - adjust based on environment
-// In production, API should be on the same domain or a specific API subdomain
+// API Base URL
 const API_HOST = isProduction
-    ? `${window.location.protocol}//${window.location.hostname}` // Same host, port 8888
+    ? 'https://backend-production-92f4.up.railway.app'
     : 'http://localhost:8888';
 
 // If you want to use a subdomain like api.huyencobattu.com, uncomment below:
